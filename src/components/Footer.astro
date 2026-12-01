@@ -1,0 +1,66 @@
+---
+import Icon from "./Icon.astro";
+import { nav, contact } from "../data/site";
+const flat = nav.flatMap((n) => (n.children ? n.children : [n]));
+---
+<footer class="footer">
+  <div class="wrap">
+    <div class="f-top">
+      <div class="f-brand">
+        <img src="/images/logo-white.png" alt="Elektrotjenesten AS" width="220" height="40" loading="lazy" />
+        <p>Komplette løsninger innen sterk- og svakstrøm — elektro, tele og data, brann, innbrudd, adgangskontroll, internkontroll, automasjon og fiber.</p>
+        <a class="f-social" href={contact.facebook} target="_blank" rel="noopener" aria-label="Følg oss på Facebook">
+          <Icon name="facebook" size={18} /> Følg oss på Facebook
+        </a>
+      </div>
+      <nav class="f-col" aria-label="Sider">
+        <h3 class="f-h">Sider</h3>
+        <ul>
+          <li><a href="/">Hjem</a></li>
+          {flat.map((n) => <li>{n.href ? <a href={n.href}>{n.label}</a> : <a class="is-unlinked" aria-disabled="true">{n.label}</a>}</li>)}
+        </ul>
+      </nav>
+      <div class="f-col">
+        <h3 class="f-h">Kontaktinfo</h3>
+        <ul class="f-contact">
+          <li><a href={contact.phoneHref}><Icon name="phone" size={18} /> {contact.phone}</a></li>
+          <li><a href={`mailto:${contact.email}`}><Icon name="mail" size={18} /> {contact.email}</a></li>
+          <li><a href={contact.mapHref} target="_blank" rel="noopener"><Icon name="pin" size={18} /> {contact.address}</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-mark" aria-hidden="true">Elektrotjenesten</div>
+    <div class="f-bottom">
+      <span>© {new Date().getFullYear()} Elektrotjenesten AS</span>
+      <span>Godkjent elektroinstallatør · Medlem av Nelfo · Godkjent lærebedrift</span>
+      <a href="#top" class="to-top">Til toppen <Icon name="arrow" size={16} class="up" /></a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { background: var(--ink); color: rgba(255,255,255,.72); padding-top: clamp(64px, 8vw, 110px); overflow: hidden; }
+  .f-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 48px; padding-bottom: 56px; }
+  .f-brand img { width: 230px; height: auto; margin-bottom: 24px; }
+  .f-brand p { max-width: 42ch; font-size: 15.5px; }
+  .f-social { display: inline-flex; gap: 10px; align-items: center; margin-top: 24px; color: #fff; font-size: 15px; border-bottom: 1px solid rgba(255,255,255,.25); padding-bottom: 4px; transition: border-color .3s, color .3s; }
+  .f-social:hover { color: var(--ice); border-color: var(--ice); }
+  .f-h { font-family: var(--f-display); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--ice); margin-bottom: 20px; }
+  .f-col ul { display: grid; gap: 10px; }
+  .f-col a { font-size: 15.5px; transition: color .25s, padding .35s var(--ease); display: inline-flex; gap: 10px; align-items: center; }
+  .f-col a[href]:hover { color: #fff; padding-left: 4px; }
+  .f-col a.is-unlinked { cursor: default; color: rgba(255,255,255,.5); }
+  .f-contact a { color: #fff; }
+  .f-mark {
+    font-family: var(--f-display); color: transparent;
+    -webkit-text-stroke: 1px rgba(206,233,240,.18);
+    font-size: min(9.4vw, 128px); line-height: 1.05; letter-spacing: -0.02em;
+    white-space: nowrap; user-select: none; padding-bottom: .12em;
+  }
+  .f-bottom { border-top: 1px solid rgba(255,255,255,.12); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; padding-block: 22px; font-size: 14px; }
+  .to-top { display: inline-flex; gap: 8px; align-items: center; color: #fff; }
+  .to-top :global(.up) { transform: rotate(-90deg); transition: transform .35s var(--ease); }
+  .to-top:hover :global(.up) { transform: rotate(-90deg) translateX(3px); }
+  @media (max-width: 860px) { .f-top { grid-template-columns: 1fr 1fr; } .f-brand { grid-column: 1 / -1; } }
+  @media (max-width: 520px) { .f-top { grid-template-columns: 1fr; } }
+</style>

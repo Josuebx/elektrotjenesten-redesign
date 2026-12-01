@@ -1,0 +1,276 @@
+---
+import Icon from "./Icon.astro";
+import { nav, contact } from "../data/site";
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isActive = (item: (typeof nav)[number]) =>
+  (item.href && path === item.href) || item.children?.some((c) => c.href && path === c.href);
+---
+<header class="site-header" data-header>
+  <div class="wrap header-inner">
+    <a href="/" class="brand" aria-label="Elektrotjenesten AS – til forsiden">
+      <img src="/images/logo.png" alt="Elektrotjenesten AS" width="220" height="40" />
+    </a>
+
+    <nav class="nav" aria-label="Hovedmeny">
+      <ul class="nav-list" data-nav>
+        <li class="nav-indicator" aria-hidden="true" role="presentation" data-indicator></li>
+        {nav.map((item, i) => (
+          <li class={`nav-item ${item.children ? "has-sub" : ""}`}>
+            {item.children ? (
+              <>
+                <button class={`nav-link ${isActive(item) ? "is-current" : ""}`} aria-expanded="false" aria-controls={`sub-${i}`} data-sub-toggle>
+                  {item.label}
+                  <Icon name="chevron" size={16} class="chev" stroke={1.8} />
+                </button>
+                <div class="sub" id={`sub-${i}`} data-sub>
+                  <ul class="sub-inner">
+                    {item.children.map((c, k) => (
+                      <li>
+                        {c.href ? (
+                          <a class={`sub-link ${path === c.href ? "is-current" : ""}`} href={c.href}>
+                            <span class="sub-idx">0{k + 1}</span>
+                            <span class="sub-txt"><strong>{c.label}</strong><small>{c.desc}</small></span>
+                            <Icon name="arrow" size={18} class="sub-arrow" />
+                          </a>
+                        ) : (
+                          <a class="sub-link is-unlinked" aria-disabled="true">
+                            <span class="sub-idx">0{k + 1}</span>
+                            <span class="sub-txt"><strong>{c.label}</strong><small>{c.desc}</small></span>
+                            <Icon name="arrow" size={18} class="sub-arrow" />
+                          </a>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </>
+            ) : item.href ? (
+              <a class={`nav-link ${isActive(item) ? "is-current" : ""}`} href={item.href} aria-current={isActive(item) ? "page" : undefined}>{item.label}</a>
+            ) : (
+              <a class="nav-link is-unlinked" aria-disabled="true">{item.label}</a>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="header-phone" href={contact.phoneHref}>
+        <span class="phone-dot" aria-hidden="true"></span>
+        {contact.phone}
+      </a>
+      <a class="btn btn--sm" href="/#kontakt">Be om tilbud <Icon name="arrow" size={18} class="arrow" /></a>
+      <button class="burger" aria-label="Åpne meny" aria-expanded="false" aria-controls="mobile-menu" data-burger>
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile -->
+  <div class="mobile" id="mobile-menu" data-mobile hidden>
+    <div class="wrap mobile-inner">
+      <ul class="m-list">
+        {nav.map((item, i) => (
+          <li class="m-item" style={`--i:${i}`}>
+            {item.children ? (
+              <details>
+                <summary class="m-link">{item.label}<Icon name="plus" size={20} class="m-plus" /></summary>
+                <ul class="m-sub">
+                  {item.children.map((c) =>
+                    c.href ? <li><a href={c.href}>{c.label}</a></li> : <li><a class="is-unlinked" aria-disabled="true">{c.label}</a></li>
+                  )}
+                </ul>
+              </details>
+            ) : item.href ? (
+              <a class="m-link" href={item.href}>{item.label}</a>
+            ) : (
+              <a class="m-link is-unlinked" aria-disabled="true">{item.label}</a>
+            )}
+          </li>
+        ))}
+      </ul>
+      <div class="m-foot">
+        <a class="btn" href="/#kontakt" data-close-mobile>Be om tilbud <Icon name="arrow" size={18} class="arrow" /></a>
+        <a class="m-contact" href={contact.phoneHref}><Icon name="phone" size={18} /> {contact.phone}</a>
+        <a class="m-contact" href={`mailto:${contact.email}`}><Icon name="mail" size={18} /> {contact.email}</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: fixed; inset: 0 0 auto 0; z-index: 100;
+    height: var(--header-h);
+    background: rgba(255,255,255,.92);
+    backdrop-filter: saturate(1.4) blur(14px);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    border-bottom: 1px solid transparent;
+    transition: transform .45s var(--ease), border-color .3s, height .35s var(--ease), background .3s;
+  }
+  :global(.site-header.is-scrolled) { border-bottom-color: var(--line); --header-h: 66px; }
+  :global(.site-header.is-hidden) { transform: translateY(-100%); }
+  .header-inner { height: 100%; display: flex; align-items: center; gap: 32px; }
+  .brand img { width: 196px; height: auto; transition: opacity .3s; }
+  .brand:hover img { opacity: .8; }
+
+  .nav { margin-left: auto; }
+  .nav-list { position: relative; display: flex; align-items: center; gap: 2px; }
+  .nav-indicator {
+    position: absolute; top: 50%; left: 0; height: 40px; width: 0;
+    translate: var(--x, 0) -50%;
+    background: var(--ice-2); border-radius: var(--radius);
+    opacity: 0; pointer-events: none;
+    transition: translate .45s var(--ease), width .45s var(--ease), opacity .25s;
+  }
+  .nav-list.is-hovering .nav-indicator { opacity: 1; }
+  .nav-item { position: relative; }
+  .nav-link {
+    position: relative; z-index: 1;
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 40px; padding: 0 14px;
+    font-size: 15.5px; font-weight: 500; color: var(--ink);
+    border-radius: var(--radius);
+    transition: color .25s;
+  }
+  .nav-link:hover, .nav-link[aria-expanded="true"] { color: var(--teal-ink); }
+  .nav-link.is-current::after {
+    content: ""; position: absolute; left: 14px; right: 14px; bottom: 4px; height: 2px;
+    background: var(--teal); border-radius: 2px;
+  }
+  .nav-link.is-unlinked { cursor: default; }
+  .nav-link :global(.chev) { transition: transform .35s var(--ease); opacity: .7; }
+  .nav-link[aria-expanded="true"] :global(.chev) { transform: rotate(180deg); }
+
+  .sub {
+    position: absolute; top: calc(100% + 14px); left: -8px; z-index: 5;
+    width: 380px;
+    opacity: 0; visibility: hidden; transform: translateY(-8px);
+    transition: opacity .3s var(--ease), transform .4s var(--ease), visibility 0s linear .3s;
+  }
+  .sub::before { content: ""; position: absolute; inset: -14px 0 auto; height: 14px; } /* hover bridge */
+  .has-sub.is-open .sub { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .sub-inner {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg);
+    box-shadow: 0 24px 60px -24px rgba(28,36,75,.28);
+    padding: 8px;
+  }
+  .sub-link {
+    display: grid; grid-template-columns: 32px 1fr 20px; align-items: center; gap: 10px;
+    padding: 14px 14px; border-radius: var(--radius);
+    transition: background .3s var(--ease);
+  }
+  .sub-link:hover { background: var(--ice-2); }
+  .sub-link.is-unlinked { cursor: default; }
+  .sub-idx { font-family: var(--f-display); font-size: 12px; color: var(--muted); }
+  .sub-txt { display: grid; gap: 2px; }
+  .sub-txt strong { font-weight: 500; color: var(--ink); font-size: 15.5px; }
+  .sub-txt small { font-size: 13.5px; color: var(--muted); line-height: 1.4; }
+  .sub-link :global(.sub-arrow) { color: var(--teal); opacity: 0; transform: translateX(-6px); transition: all .35s var(--ease); }
+  .sub-link:hover :global(.sub-arrow) { opacity: 1; transform: none; }
+  .sub-link.is-current .sub-idx { color: var(--teal-ink); }
+
+  .header-actions { display: flex; align-items: center; gap: 18px; }
+  .header-phone { display: inline-flex; align-items: center; gap: 10px; font-weight: 500; font-size: 15px; color: var(--ink); transition: color .25s; }
+  .header-phone:hover { color: var(--teal-ink); }
+  .phone-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 0 rgba(0,136,169,.5); animation: pulse 2.4s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(0,136,169,.45); } 70% { box-shadow: 0 0 0 9px rgba(0,136,169,0); } 100% { box-shadow: 0 0 0 0 rgba(0,136,169,0); } }
+  .btn--sm { height: 44px; padding: 0 16px 0 18px; font-size: 15px; }
+
+  .burger { display: none; width: 44px; height: 44px; border-radius: var(--radius); border: 1px solid var(--line-strong); position: relative; }
+  .burger span { position: absolute; left: 12px; right: 12px; height: 1.5px; background: var(--ink); transition: transform .4s var(--ease), top .4s var(--ease); }
+  .burger span:first-child { top: 17px; } .burger span:last-child { top: 25px; }
+  .burger[aria-expanded="true"] span:first-child { top: 21px; transform: rotate(45deg); }
+  .burger[aria-expanded="true"] span:last-child { top: 21px; transform: rotate(-45deg); }
+
+  .mobile { position: fixed; inset: var(--header-h) 0 0 0; background: #fff; overflow-y: auto; border-top: 1px solid var(--line); }
+  .mobile-inner { padding-block: 24px 40px; display: flex; flex-direction: column; min-height: 100%; }
+  .m-item { border-bottom: 1px solid var(--line); opacity: 0; transform: translateY(12px); }
+  :global(.mobile.is-open) .m-item { opacity: 1; transform: none; transition: all .5s var(--ease) calc(var(--i) * 50ms); }
+  .m-link { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; font-family: var(--f-display); font-size: 26px; color: var(--ink); list-style: none; cursor: pointer; }
+  .m-link::-webkit-details-marker { display: none; }
+  .m-link.is-unlinked { color: var(--ink-2); cursor: default; }
+  details[open] :global(.m-plus) { transform: rotate(45deg); }
+  :global(.m-plus) { transition: transform .35s var(--ease); color: var(--teal); }
+  .m-sub { padding: 0 0 16px 2px; display: grid; gap: 4px; }
+  .m-sub a { display: block; padding: 8px 0; font-size: 17px; color: var(--text-2); }
+  .m-sub a[href] { color: var(--teal-ink); font-weight: 500; }
+  .m-foot { margin-top: auto; padding-top: 32px; display: grid; gap: 16px; }
+  .m-foot .btn { justify-content: space-between; }
+  .m-contact { display: inline-flex; gap: 10px; align-items: center; color: var(--ink); }
+
+  @media (max-width: 1180px) { .header-phone { display: none; } }
+  @media (max-width: 1020px) {
+    .nav, .header-actions > .btn { display: none; }
+    .header-actions { margin-left: auto; }
+    .burger { display: block; }
+    .brand img { width: 170px; }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>("[data-header]")!;
+  // Hide on scroll down, reveal on scroll up
+  let lastY = window.scrollY;
+  const onScroll = () => {
+    const y = window.scrollY;
+    header.classList.toggle("is-scrolled", y > 8);
+    const open = header.querySelector(".has-sub.is-open") || header.querySelector(".mobile.is-open");
+    if (!open) header.classList.toggle("is-hidden", y > 320 && y > lastY + 2);
+    if (y < lastY - 2) header.classList.remove("is-hidden");
+    lastY = y;
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // Sliding hover indicator
+  const list = header.querySelector<HTMLElement>("[data-nav]")!;
+  const ind = header.querySelector<HTMLElement>("[data-indicator]")!;
+  const links = list.querySelectorAll<HTMLElement>(".nav-link");
+  const moveTo = (el: HTMLElement) => {
+    const lr = list.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    ind.style.setProperty("--x", `${r.left - lr.left}px`);
+    ind.style.width = `${r.width}px`;
+  };
+  links.forEach((l) => {
+    l.addEventListener("mouseenter", () => { moveTo(l); list.classList.add("is-hovering"); });
+    l.addEventListener("focus", () => { moveTo(l); list.classList.add("is-hovering"); });
+  });
+  list.addEventListener("mouseleave", () => list.classList.remove("is-hovering"));
+
+  // Dropdowns: hover (pointer) + click/keyboard
+  const items = header.querySelectorAll<HTMLElement>(".has-sub");
+  const closeAll = (except?: HTMLElement) =>
+    items.forEach((it) => {
+      if (it === except) return;
+      it.classList.remove("is-open");
+      it.querySelector("[data-sub-toggle]")?.setAttribute("aria-expanded", "false");
+    });
+  items.forEach((it) => {
+    const btn = it.querySelector<HTMLButtonElement>("[data-sub-toggle]")!;
+    let t: number | undefined;
+    const open = () => { clearTimeout(t); closeAll(it); it.classList.add("is-open"); btn.setAttribute("aria-expanded", "true"); };
+    const close = () => { t = window.setTimeout(() => { it.classList.remove("is-open"); btn.setAttribute("aria-expanded", "false"); }, 140); };
+    it.addEventListener("mouseenter", () => matchMedia("(hover:hover)").matches && open());
+    it.addEventListener("mouseleave", () => matchMedia("(hover:hover)").matches && close());
+    btn.addEventListener("click", () => (it.classList.contains("is-open") ? (it.classList.remove("is-open"), btn.setAttribute("aria-expanded", "false")) : open()));
+    it.addEventListener("focusout", (e) => { if (!it.contains(e.relatedTarget as Node)) close(); });
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeAll(); toggleMobile(false); } });
+  document.addEventListener("click", (e) => { if (!header.contains(e.target as Node)) closeAll(); });
+
+  // Mobile menu
+  const burger = header.querySelector<HTMLButtonElement>("[data-burger]")!;
+  const mobile = header.querySelector<HTMLElement>("[data-mobile]")!;
+  function toggleMobile(force?: boolean) {
+    const open = force ?? burger.getAttribute("aria-expanded") !== "true";
+    burger.setAttribute("aria-expanded", String(open));
+    burger.setAttribute("aria-label", open ? "Lukk meny" : "Åpne meny");
+    document.documentElement.style.overflow = open ? "hidden" : "";
+    if (open) { mobile.hidden = false; requestAnimationFrame(() => mobile.classList.add("is-open")); header.classList.remove("is-hidden"); }
+    else { mobile.classList.remove("is-open"); mobile.hidden = true; }
+  }
+  burger.addEventListener("click", () => toggleMobile());
+  mobile.querySelectorAll("[data-close-mobile], a[href]").forEach((a) => a.addEventListener("click", () => toggleMobile(false)));
+</script>

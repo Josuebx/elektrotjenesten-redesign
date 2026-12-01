@@ -1,0 +1,125 @@
+---
+import Icon from "./Icon.astro";
+import { contact } from "../data/site";
+const options = ["Næring", "Privat", "Service", "Utleie av utstyr", "Annet"];
+---
+<section class="section contact" id="kontakt">
+  <div class="wrap ct-grid">
+    <div class="ct-left">
+      <span class="eyebrow reveal">Kontakt oss</span>
+      <h2 class="h-lg reveal" style="--d:.05s">Ta gjerne kontakt for en uforpliktende prat.</h2>
+      <ul class="ct-list reveal" style="--d:.1s">
+        <li>
+          <span class="ct-lbl">Telefon</span>
+          <a href={contact.phoneHref}><Icon name="phone" size={20} /> {contact.phone}</a>
+        </li>
+        <li>
+          <span class="ct-lbl">E-post</span>
+          <a href={`mailto:${contact.email}`}><Icon name="mail" size={20} /> {contact.email}</a>
+        </li>
+        <li>
+          <span class="ct-lbl">Adresse</span>
+          <a href={contact.mapHref} target="_blank" rel="noopener"><Icon name="pin" size={20} /> {contact.address}</a>
+        </li>
+      </ul>
+    </div>
+
+    <form class="ct-form reveal" style="--d:.15s" data-form novalidate>
+      <div class="fld">
+        <input id="f-name" name="name" type="text" placeholder=" " autocomplete="name" required />
+        <label for="f-name">Ditt navn</label>
+      </div>
+      <div class="fld">
+        <input id="f-email" name="email" type="email" placeholder=" " autocomplete="email" required />
+        <label for="f-email">E-postadresse</label>
+        <span class="fld-err" aria-live="polite"></span>
+      </div>
+      <fieldset class="chips">
+        <legend>Tjeneste</legend>
+        {options.map((o, i) => (
+          <label class="chip"><input type="radio" name="service" value={o} checked={i === 0} /><span>{o}</span></label>
+        ))}
+      </fieldset>
+      <div class="fld">
+        <textarea id="f-msg" name="message" rows="4" placeholder=" " required></textarea>
+        <label for="f-msg">Melding</label>
+      </div>
+      <div class="ct-actions">
+        <button class="btn" type="submit" data-submit>Send melding <Icon name="arrow" size={18} class="arrow" /></button>
+        <p class="ct-note">Haster det? Ring oss på <a href={contact.phoneHref}>{contact.phone}</a></p>
+      </div>
+      <div class="ct-success" role="status" aria-live="polite" hidden>
+        <span class="ok"><Icon name="check" size={22} stroke={2} /></span>
+        <div><strong>Takk for meldingen!</strong><p>Vi tar kontakt med deg så snart som mulig.</p></div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<style>
+  .contact { background: var(--bg-2); border-top: 1px solid var(--line); }
+  .ct-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(40px, 6vw, 110px); align-items: start; }
+  .ct-left { display: grid; gap: 24px; }
+  .ct-list { display: grid; margin-top: 16px; }
+  .ct-list li { display: grid; gap: 6px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .ct-list li:first-child { border-top: 1px solid var(--line); }
+  .ct-lbl { font-family: var(--f-display); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .ct-list a { display: inline-flex; align-items: center; gap: 12px; font-size: clamp(18px, 1.6vw, 22px); color: var(--ink); transition: color .25s, gap .35s var(--ease); }
+  .ct-list a:hover { color: var(--teal-ink); gap: 16px; }
+  .ct-list :global(svg) { color: var(--teal); }
+
+  .ct-form { position: relative; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: clamp(24px, 3vw, 44px); display: grid; gap: 22px; }
+  .fld { position: relative; }
+  .fld input, .fld textarea {
+    width: 100%; font: inherit; color: var(--ink);
+    padding: 26px 16px 10px; border: 1px solid var(--line-strong); border-radius: var(--radius);
+    background: #fff; resize: vertical; outline: none;
+    transition: border-color .25s, box-shadow .25s;
+  }
+  .fld textarea { min-height: 132px; }
+  .fld label { position: absolute; left: 17px; top: 18px; color: var(--muted); pointer-events: none; transform-origin: left top; transition: transform .25s var(--ease), color .25s; }
+  .fld input:focus, .fld textarea:focus { border-color: var(--teal-ink); box-shadow: 0 0 0 4px rgba(0,136,169,.12); }
+  .fld input:focus + label, .fld input:not(:placeholder-shown) + label,
+  .fld textarea:focus + label, .fld textarea:not(:placeholder-shown) + label { transform: translateY(-10px) scale(.78); color: var(--teal-ink); }
+  .fld.is-invalid input, .fld.is-invalid textarea { border-color: #b42318; }
+  .fld-err { display: block; font-size: 13px; color: #b42318; margin-top: 6px; min-height: 0; }
+  .chips { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips legend { font-size: 14px; color: var(--muted); margin-bottom: 10px; padding: 0; }
+  .chip input { position: absolute; opacity: 0; pointer-events: none; }
+  .chip span { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 100px; border: 1px solid var(--line-strong); font-size: 15px; color: var(--text-2); cursor: pointer; transition: all .25s var(--ease); }
+  .chip:hover span { border-color: var(--teal); color: var(--ink); }
+  .chip input:checked + span { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .chip input:focus-visible + span { outline: 2px solid var(--teal-ink); outline-offset: 2px; }
+  .ct-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; justify-content: space-between; }
+  .ct-note { font-size: 14px; color: var(--muted); }
+  .ct-note a { color: var(--teal-ink); font-weight: 500; }
+  .btn.is-loading { pointer-events: none; opacity: .8; }
+  .ct-success { position: absolute; inset: 0; background: #fff; border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; gap: 18px; padding: 32px; animation: fadeIn .5s var(--ease); }
+  .ct-success[hidden] { display: none; }
+  .ct-success strong { font-family: var(--f-display); font-weight: 400; font-size: 26px; color: var(--ink); display: block; }
+  .ok { width: 56px; height: 56px; border-radius: 50%; background: var(--teal-ink); color: #fff; display: grid; place-items: center; flex: none; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 1020px) { .ct-grid { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>("[data-form]").forEach((form) => {
+    const btn = form.querySelector<HTMLButtonElement>("[data-submit]")!;
+    const ok = form.querySelector<HTMLElement>(".ct-success")!;
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      let valid = true;
+      form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input[required], textarea[required]").forEach((f) => {
+        const bad = !f.value.trim() || (f.type === "email" && !/^\S+@\S+\.\S+$/.test(f.value));
+        f.closest(".fld")!.classList.toggle("is-invalid", bad);
+        const err = f.closest(".fld")!.querySelector(".fld-err");
+        if (err) err.textContent = bad && f.type === "email" && f.value ? "Sjekk at e-postadressen er riktig." : "";
+        if (bad && valid) { f.focus(); valid = false; }
+      });
+      if (!valid) return;
+      btn.classList.add("is-loading"); btn.firstChild!.textContent = "Sender … ";
+      setTimeout(() => { ok.hidden = false; form.reset(); btn.classList.remove("is-loading"); btn.firstChild!.textContent = "Send melding "; }, 900);
+    });
+    form.addEventListener("input", (e) => (e.target as HTMLElement).closest(".fld")?.classList.remove("is-invalid"));
+  });
+</script>

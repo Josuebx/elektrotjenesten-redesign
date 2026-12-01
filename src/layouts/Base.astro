@@ -1,0 +1,59 @@
+---
+import "@fontsource/aldrich/400.css";
+import "@fontsource/roboto/400.css";
+import "@fontsource/roboto/500.css";
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+
+interface Props { title: string; description?: string }
+const {
+  title,
+  description = "Vi i Elektrotjenesten leverer komplette løsninger innen elektro, tele og data, brann, innbrudd, adgangskontroll, internkontroll, automasjon og fiber.",
+} = Astro.props;
+---
+<!doctype html>
+<html lang="nb-NO">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#1c244b" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/images/hovedkontor.webp" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Hopp til innhold</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      // Reveal on scroll
+      const io = new IntersectionObserver(
+        (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }),
+        { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+      );
+      document.querySelectorAll(".reveal, .reveal-line, [data-reveal]").forEach((el) => io.observe(el));
+
+      // Count-up numbers
+      const fmt = new Intl.NumberFormat("nb-NO");
+      const cio = new IntersectionObserver((entries) => entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const el = e.target as HTMLElement; cio.unobserve(el);
+        const to = Number(el.dataset.count); const dur = 1400; const t0 = performance.now();
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = fmt.format(to); return; }
+        const tick = (t: number) => {
+          const p = Math.min(1, (t - t0) / dur); const v = Math.round(to * (1 - Math.pow(1 - p, 3)));
+          el.textContent = fmt.format(v); if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }), { threshold: 0.6 });
+      document.querySelectorAll("[data-count]").forEach((el) => cio.observe(el));
+    </script>
+  </body>
+</html>

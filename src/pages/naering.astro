@@ -1,0 +1,268 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import ContactSection from "../components/ContactSection.astro";
+import { references } from "../data/references";
+
+const related = ["smartlager", "glynitveien", "holtskogen"].map((s) => references.find((r) => r.slug === s)!);
+
+const sections = [
+  {
+    id: "nybygg",
+    title: "Nybygg og rehabilitering",
+    text: [
+      "Elektrotjenesten leverer det meste av installasjoner innenfor næring — fra næringsbygg innenfor industri til boligblokker, eneboliger og eneboligkomplekser.",
+      "Vi har også god kompetanse på styringssystemer for våre installasjoner og samkjøring mot SD-anlegg og integrering mot ventilasjon, VVS og andre tekniske fag.",
+    ],
+    tags: ["Brannvarslingsanlegg", "Nødlysanlegg", "Spredenett", "Belysning", "Elkraft", "Adgangskontroll", "ITV", "Innbrudd", "Elbil-ladeanlegg", "Callinganlegg", "EOS", "Automatikk"],
+  },
+  {
+    id: "totalteknisk",
+    title: "Totalteknisk entreprenør",
+    text: [
+      "Totalteknisk leveranse er det mange kunder som ønsker. Synes du at det kan være vanskelig å samkjøre alle tekniske fag, så har vi løsningen.",
+      "Vi kan levere komplett anbud med alle fag under ett — med én kontaktperson og ett ansvar.",
+    ],
+    highlight: "Alle tekniske fag. Én kontrakt.",
+  },
+  {
+    id: "rie",
+    title: "RIE",
+    text: ["Elektrotjenesten leverer alt av RIE-tjenester for sine prosjekter."],
+    tags: ["FEBdok", "BIM", "Effektberegninger", "TFM"],
+  },
+  {
+    id: "serviceavtaler",
+    title: "Serviceavtaler",
+    text: ["Faste avtaler som holder anlegget trygt, dokumentert og i drift — år etter år."],
+    list: ["Internkontroll elektro", "Brannalarmkontroll", "Nødlyskontroll", "Termografering", "Elbilanlegg"],
+  },
+  {
+    id: "spesielle",
+    title: "Spesielle installasjoner",
+    text: ["Installasjoner i containeranlegg for anleggsbransjen — for tunneldrift, gruver og lignende."],
+  },
+  {
+    id: "maritime",
+    title: "Maritime anlegg",
+    text: ["Elektrotjenesten leverer også tjenester innenfor elektroinstallasjoner hos maritime anlegg."],
+  },
+  {
+    id: "sertifiseringer",
+    title: "Sertifiseringer og medlemskap",
+    certs: [
+      "Nemko-sertifisert for termografering iht. NEK 405",
+      "Nemko-sertifisert for elkontroll bolig iht. NEK 405",
+      "Nemko-sertifisert for elkontroll næring iht. NEK 405",
+      "Nemko-sertifisert for landbrukskontroller iht. NEK 405",
+      "Godkjent elektroinstallatør",
+      "EKOM-autorisasjon",
+      "Sentralgodkjenning for brannalarm og nødlysanlegg",
+      "Godkjent lærebedrift",
+      "Medlem av Nelfo",
+    ],
+  },
+  {
+    id: "kvalitet",
+    title: "Kvalitet",
+    text: ["Elektrotjenesten legger sin stolthet i kvalitet og service. Vi legger stor vekt på sluttresultatet. Hos oss er kunden i fokus."],
+  },
+  {
+    id: "anbud",
+    title: "Anbud",
+    text: ["Elektrotjenesten tar på seg oppdrag på en størrelsesorden inntil 60 MNOK per prosjekt. Vi leverer tilbud på både offentlige og private anbud."],
+    cta: true,
+  },
+];
+---
+<Base title="Næring | Elektrotjenesten AS" description="Totalteknisk entreprenør for næringsbygg, industri og offentlige anbud. Elektro, RIE, serviceavtaler og sertifiserte kontroller iht. NEK 405.">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs reveal" aria-label="Brødsmuler"><a href="/">Hjem</a><span aria-hidden="true">/</span><span>Tjenester</span><span aria-hidden="true">/</span><span aria-current="page">Næring</span></nav>
+      <div class="nh-grid">
+        <div>
+          <span class="eyebrow reveal">Næring</span>
+          <h1 class="h-xl nh-title">
+            <span class="reveal-line"><span style="--d:.05s">Komplette</span></span>
+            <span class="reveal-line"><span style="--d:.12s">leveranser for</span></span>
+            <span class="reveal-line"><span style="--d:.19s"><em>næring.</em></span></span>
+          </h1>
+        </div>
+        <div class="nh-side reveal" style="--d:.3s">
+          <p class="lead">Sterk- og svakstrømsløsninger innen elektro, tele og data, brann, innbrudd, adgangskontroll, internkontroll, automasjon og fiber.</p>
+          <dl class="nh-facts">
+            <div><dt>Prosjektstørrelse</dt><dd>Inntil 60 MNOK</dd></div>
+            <div><dt>Anbud</dt><dd>Offentlige og private</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <figure class="nh-media reveal">
+      <div class="frame nh-frame"><img src="/images/lovenskiold.webp" alt="Bygården i Løvenskiolds gate 12 på Frogner, totalrehabilitert med 61 leiligheter" width="1800" height="875" /></div>
+      <figcaption class="nh-cap">
+        <span><strong>Løvenskiolds gate 12, Oslo</strong> — totalrehabilitering av bygård med 61 leiligheter.</span>
+        <a class="link-arrow" href="/referanser#lovenskiold">Se prosjektet <Icon name="arrow" size={16} class="arrow" /></a>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="section nb">
+    <div class="wrap nb-grid">
+      <aside class="toc" aria-label="Innhold på siden">
+        <p class="toc-h">På denne siden</p>
+        <ol class="toc-list" data-toc>
+          {sections.map((s, i) => (
+            <li><a href={`#${s.id}`} data-toc-link={s.id}><span class="idx">{String(i + 1).padStart(2, "0")}</span>{s.title}</a></li>
+          ))}
+        </ol>
+        <div class="toc-progress" aria-hidden="true"><span data-toc-bar></span></div>
+      </aside>
+
+      <div class="nb-content">
+        {sections.map((s, i) => (
+          <article class="blk" id={s.id} data-blk>
+            <div class="blk-head reveal">
+              <span class="blk-n">{String(i + 1).padStart(2, "0")}</span>
+              <h2 class="h-md">{s.title}</h2>
+            </div>
+            <div class="blk-body reveal" style="--d:.08s">
+              {s.text?.map((t) => <p>{t}</p>)}
+              {s.highlight && <p class="blk-hl">{s.highlight}</p>}
+              {s.tags && <ul class="blk-tags">{s.tags.map((t) => <li class="tag">{t}</li>)}</ul>}
+              {s.list && (
+                <ul class="blk-list">{s.list.map((t) => <li><Icon name="check" size={18} stroke={2} />{t}</li>)}</ul>
+              )}
+              {s.certs && (
+                <ul class="blk-certs">{s.certs.map((t) => <li><span class="cc"><Icon name="check" size={16} stroke={2} /></span>{t}</li>)}</ul>
+              )}
+              {s.cta && (
+                <div class="blk-cta">
+                  <a class="btn" href="#kontakt">Be om tilbud <Icon name="arrow" size={18} class="arrow" /></a>
+                  <a class="btn btn--ghost" href="tel:+4769012550"><Icon name="phone" size={18} /> +47 69 01 25 50</a>
+                </div>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight bg-2 rel">
+    <div class="wrap">
+      <div class="rel-head">
+        <h2 class="h-lg reveal">Utvalgte næringsprosjekter</h2>
+        <a class="link-arrow reveal" href="/referanser">Alle referanser <Icon name="arrow" size={18} class="arrow" /></a>
+      </div>
+      <ul class="rel-grid">
+        {related.map((r, i) => (
+          <li class="reveal" style={`--d:${i * 0.08}s`}>
+            <a class="rel-card zoom" href={`/referanser#${r.slug}`}>
+              <div class="frame rel-img"><img src={r.image} alt={r.alt} loading="lazy" /></div>
+              <div class="rel-meta"><span class="tag">{r.category}</span><Icon name="arrowUpRight" size={20} class="rel-go" /></div>
+              <h3 class="h-sm">{r.title}</h3>
+              <p class="muted">{r.intro}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <ContactSection />
+</Base>
+
+<style>
+  .nh-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(32px, 5vw, 80px); align-items: end; }
+  .nh-title { margin-top: 22px; }
+  .nh-title em { font-style: normal; color: var(--teal); }
+  .nh-side { display: grid; gap: 28px; padding-bottom: 8px; }
+  .nh-facts { display: grid; grid-template-columns: 1fr 1fr; margin: 0; border-top: 1px solid var(--line); }
+  .nh-facts div { padding-top: 16px; }
+  .nh-facts div + div { padding-left: 20px; border-left: 1px solid var(--line); }
+  .nh-facts dt { font-size: 13px; color: var(--muted); }
+  .nh-facts dd { margin: 4px 0 0; font-family: var(--f-display); font-size: 22px; color: var(--ink); }
+  .nh-media { margin: 0; }
+  .nh-frame { aspect-ratio: 2.2 / 1; }
+  .nh-cap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 18px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; color: var(--text-2); }
+  .nh-cap strong { color: var(--ink); font-weight: 500; }
+
+  .nb-grid { display: grid; grid-template-columns: 300px 1fr; gap: clamp(40px, 6vw, 110px); align-items: start; }
+  .toc { position: sticky; top: calc(var(--header-h) + 32px); }
+  .toc-h { font-family: var(--f-display); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+  .toc-list { list-style: none; padding: 0; margin: 0; display: grid; }
+  .toc-list a { position: relative; display: flex; gap: 14px; align-items: baseline; padding: 9px 0 9px 16px; color: var(--text-2); font-size: 15.5px; border-left: 1px solid var(--line); transition: color .3s, padding .4s var(--ease); }
+  .toc-list a::before { content: ""; position: absolute; left: -1px; top: 0; bottom: 0; width: 2px; background: var(--teal); transform: scaleY(0); transition: transform .4s var(--ease); }
+  .toc-list a:hover { color: var(--ink); padding-left: 20px; }
+  .toc-list a.is-active { color: var(--ink); }
+  .toc-list a.is-active::before { transform: scaleY(1); }
+  .toc-list a.is-active .idx { color: var(--teal-ink); }
+  .toc-progress { margin-top: 24px; height: 2px; background: var(--line); }
+  .toc-progress span { display: block; height: 100%; background: var(--teal); transform: scaleX(var(--p, 0)); transform-origin: left; }
+
+  .blk { display: grid; grid-template-columns: 1fr; gap: 22px; padding: 44px 0; border-top: 1px solid var(--line); }
+  .blk:first-child { border-top: 0; padding-top: 0; }
+  .blk-head { display: flex; align-items: baseline; gap: 20px; }
+  .blk-n { font-family: var(--f-display); font-size: 14px; color: var(--teal-ink); min-width: 28px; }
+  .blk-body { display: grid; gap: 16px; padding-left: 48px; max-width: 760px; }
+  .blk-body p { color: var(--text-2); }
+  .blk-hl { font-family: var(--f-display); font-size: clamp(22px, 2vw, 28px); color: var(--ink) !important; padding: 20px 24px; border-left: 2px solid var(--teal); background: var(--ice-2); border-radius: 0 var(--radius) var(--radius) 0; }
+  .blk-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .blk-tags .tag { transition: border-color .25s, color .25s, background .25s; }
+  .blk-tags .tag:hover { border-color: var(--teal); color: var(--ink); background: var(--ice-2); }
+  .blk-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+  .blk-list li { display: flex; gap: 12px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--ink); }
+  .blk-list :global(svg) { color: var(--teal); }
+  .blk-certs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .blk-certs li { display: flex; gap: 12px; align-items: flex-start; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); font-size: 15.5px; color: var(--ink); transition: border-color .3s, transform .4s var(--ease); }
+  .blk-certs li:hover { border-color: var(--teal); transform: translateY(-2px); }
+  .cc { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--ice); color: var(--teal-deep); display: grid; place-items: center; }
+  .blk-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+
+  .rel-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 40px; }
+  .rel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .rel-card { display: grid; gap: 12px; }
+  .rel-img { aspect-ratio: 4 / 3; margin-bottom: 6px; }
+  .rel-meta { display: flex; justify-content: space-between; align-items: center; }
+  .rel-card :global(.rel-go) { color: var(--ink); transition: transform .4s var(--ease), color .3s; }
+  .rel-card:hover :global(.rel-go) { transform: rotate(45deg); color: var(--teal-ink); }
+  .rel-card h3 { transition: color .3s; }
+  .rel-card:hover h3 { color: var(--teal-ink); }
+  .rel-card p { font-size: 15px; }
+
+  @media (max-width: 1020px) {
+    .nh-grid, .nb-grid { grid-template-columns: 1fr; }
+    .toc { display: none; }
+    .rel-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    .nh-frame { aspect-ratio: 4 / 3; }
+    .blk-body { padding-left: 0; }
+    .blk-list, .blk-certs { grid-template-columns: 1fr; }
+    .rel-grid { grid-template-columns: 1fr; }
+    .rel-head { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+
+<script>
+  const links = new Map<string, HTMLElement>();
+  document.querySelectorAll<HTMLElement>("[data-toc-link]").forEach((a) => links.set(a.dataset.tocLink!, a));
+  const blocks = [...document.querySelectorAll<HTMLElement>("[data-blk]")];
+  const bar = document.querySelector<HTMLElement>("[data-toc-bar]");
+  const onScroll = () => {
+    const mid = innerHeight * 0.35;
+    let current = blocks[0];
+    for (const b of blocks) if (b.getBoundingClientRect().top < mid) current = b;
+    links.forEach((a, id) => a.classList.toggle("is-active", id === current.id));
+    if (bar) {
+      const first = blocks[0].getBoundingClientRect().top + scrollY;
+      const last = blocks[blocks.length - 1].getBoundingClientRect().bottom + scrollY;
+      const p = Math.min(1, Math.max(0, (scrollY + mid - first) / (last - first)));
+      bar.style.setProperty("--p", String(p));
+    }
+  };
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+</script>

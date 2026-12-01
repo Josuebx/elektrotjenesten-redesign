@@ -1,0 +1,234 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import ContactSection from "../components/ContactSection.astro";
+import { references, categories } from "../data/references";
+const count = (c: string) => references.filter((r) => r.category === c).length;
+---
+<Base title="Referanser | Elektrotjenesten AS" description="Utvalgte prosjekter fra Elektrotjenesten: offentlige bygg, næringsbygg, bolig, energi, industri og infrastruktur.">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs reveal" aria-label="Brødsmuler"><a href="/">Hjem</a><span aria-hidden="true">/</span><span aria-current="page">Referanser</span></nav>
+      <div class="rh-grid">
+        <div>
+          <span class="eyebrow reveal">Referanser</span>
+          <h1 class="h-xl rh-title">
+            <span class="reveal-line"><span style="--d:.05s">Prosjekter vi</span></span>
+            <span class="reveal-line"><span style="--d:.12s">har <em>levert.</em></span></span>
+          </h1>
+        </div>
+        <div class="rh-side reveal" style="--d:.25s">
+          <p class="lead">Fra servicebygg og skoler til serveranlegg, solcelleanlegg og jernbane. Et utvalg av oppdragene der vi har stått for elektroleveransen.</p>
+          <p class="rh-count"><span data-count={references.length}>0</span> prosjekter</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="refs-sec">
+    <div class="wrap">
+      <div class="filters reveal" role="toolbar" aria-label="Filtrer prosjekter">
+        <button class="flt is-active" data-filter="all" aria-pressed="true">Alle <sup>{references.length}</sup></button>
+        {categories.map((c) => (
+          <button class="flt" data-filter={c} aria-pressed="false">{c} <sup>{count(c)}</sup></button>
+        ))}
+        <span class="flt-ind" aria-hidden="true" data-flt-ind></span>
+      </div>
+
+      <ul class="grid" data-grid aria-live="polite">
+        {references.map((r, i) => (
+          <li class={`card-wrap ${r.ratio ?? ""}`} data-cat={r.category} id={r.slug} style={`--d:${(i % 3) * 0.07}s`}>
+            <button class="card zoom reveal" data-open={r.slug} aria-haspopup="dialog">
+              <div class="frame card-img"><img src={r.image} alt={r.alt} loading={i < 3 ? "eager" : "lazy"} /></div>
+              <div class="card-meta">
+                <span class="idx">{String(i + 1).padStart(2, "0")}</span>
+                <span class="tag">{r.category}</span>
+              </div>
+              <h2 class="h-sm card-title">{r.title}</h2>
+              <p class="card-place">{r.place}</p>
+              <span class="card-more">Se leveransen <Icon name="plus" size={16} /></span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <dialog class="dlg" data-dialog aria-labelledby="dlg-title">
+    <div class="dlg-inner">
+      <button class="dlg-close" data-close aria-label="Lukk"><Icon name="close" size={22} /></button>
+      <div class="dlg-media">
+        <div class="frame dlg-main"><img data-d-img alt="" /></div>
+        <ul class="dlg-thumbs" data-d-thumbs></ul>
+        <p class="dlg-credit" data-d-credit></p>
+      </div>
+      <div class="dlg-body">
+        <div class="dlg-top"><span class="tag" data-d-cat></span><span class="muted" data-d-place></span></div>
+        <h2 class="h-md" id="dlg-title" data-d-title></h2>
+        <p class="lead" data-d-intro></p>
+        <p class="dlg-lbl">Vår leveranse</p>
+        <ul class="dlg-list" data-d-list></ul>
+        <div class="dlg-nav">
+          <button class="car-btn" data-d-prev aria-label="Forrige prosjekt"><Icon name="arrow" size={20} class="flip" /></button>
+          <span class="idx" data-d-pos></span>
+          <button class="car-btn" data-d-next aria-label="Neste prosjekt"><Icon name="arrow" size={20} /></button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <ContactSection />
+</Base>
+
+<script is:inline define:vars={{ refs: references }}>
+  window.__REFS = refs;
+</script>
+
+<style>
+  .rh-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(32px, 5vw, 80px); align-items: end; }
+  .rh-title { margin-top: 22px; }
+  .rh-title em { font-style: normal; color: var(--teal); }
+  .rh-side { display: grid; gap: 20px; padding-bottom: 8px; }
+  .rh-count { font-family: var(--f-display); font-size: 20px; color: var(--ink); padding-top: 16px; border-top: 1px solid var(--line); }
+  .rh-count span { color: var(--teal-ink); }
+
+  .refs-sec { padding-bottom: clamp(72px, 10vw, 140px); }
+  .filters { position: sticky; top: calc(var(--header-h) - 1px); z-index: 20; display: flex; gap: 6px; flex-wrap: wrap; padding: 14px 0; background: rgba(255,255,255,.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); margin-bottom: 40px; }
+  .flt { position: relative; z-index: 1; height: 42px; padding: 0 18px; border-radius: 100px; font-size: 15px; font-weight: 500; color: var(--text-2); transition: color .3s; }
+  .flt sup { font-family: var(--f-display); font-size: 11px; margin-left: 2px; color: var(--muted); transition: color .3s; }
+  .flt:hover { color: var(--ink); }
+  .flt.is-active { color: #fff; }
+  .flt.is-active sup { color: var(--ice); }
+  .flt-ind { position: absolute; z-index: 0; left: 0; top: 14px; height: 42px; width: 0; translate: var(--x, 0) var(--y, 0); border-radius: 100px; background: var(--ink); transition: translate .5s var(--ease), width .5s var(--ease); }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px 20px; grid-auto-flow: dense; }
+  .card-wrap.wide { grid-column: span 2; }
+  .card-wrap.is-hidden { display: none; }
+  .card-wrap.is-entering .card { animation: cardIn .6s var(--ease) both; animation-delay: var(--d); }
+  @keyframes cardIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  .card { width: 100%; text-align: left; display: grid; gap: 10px; }
+  .card-img { aspect-ratio: 4 / 3; margin-bottom: 8px; }
+  .wide .card-img { aspect-ratio: 2.74 / 1; }
+  .card-meta { display: flex; justify-content: space-between; align-items: center; }
+  .card-title { transition: color .3s; }
+  .card-place { color: var(--muted); font-size: 15px; }
+  .card-more { display: inline-flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 500; color: var(--teal-ink); opacity: 0; transform: translateY(6px); transition: opacity .35s var(--ease), transform .35s var(--ease); }
+  .card:hover .card-title, .card:focus-visible .card-title { color: var(--teal-ink); }
+  .card:hover .card-more, .card:focus-visible .card-more { opacity: 1; transform: none; }
+  .card:focus-visible { outline-offset: 8px; }
+
+  /* Dialog */
+  .dlg { width: min(1180px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 0; border: 0; border-radius: var(--radius-lg); background: #fff; color: var(--text); box-shadow: 0 40px 120px -30px rgba(28,36,75,.5); }
+  .dlg::backdrop { background: rgba(28,36,75,.55); backdrop-filter: blur(4px); }
+  .dlg[open] { animation: dlgIn .5s var(--ease); }
+  .dlg[open]::backdrop { animation: fade .4s ease; }
+  @keyframes dlgIn { from { opacity: 0; transform: translateY(24px) scale(.98); } to { opacity: 1; transform: none; } }
+  @keyframes fade { from { opacity: 0; } }
+  .dlg-inner { position: relative; display: grid; grid-template-columns: 1.25fr 1fr; gap: 0; }
+  .dlg-close { position: absolute; top: 16px; right: 16px; z-index: 2; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 1px solid var(--line-strong); color: var(--ink); transition: transform .4s var(--ease), background .3s, color .3s; }
+  .dlg-close:hover { transform: rotate(90deg); background: var(--ink); color: #fff; }
+  .dlg-media { padding: 20px; background: var(--bg-2); display: grid; gap: 12px; align-content: start; }
+  .dlg-main { aspect-ratio: 4 / 3; }
+  .dlg-main img { transition: opacity .35s; }
+  .dlg-thumbs { display: flex; gap: 8px; }
+  .dlg-thumbs :global(button) { width: 76px; height: 56px; border-radius: 4px; overflow: hidden; border: 2px solid transparent; opacity: .65; transition: opacity .25s, border-color .25s; }
+  .dlg-thumbs :global(button img) { width: 100%; height: 100%; object-fit: cover; }
+  .dlg-thumbs :global(button:hover), .dlg-thumbs :global(button[aria-current="true"]) { opacity: 1; border-color: var(--teal); }
+  .dlg-credit { font-size: 13px; color: var(--muted); }
+  .dlg-body { padding: clamp(28px, 3.5vw, 52px); padding-top: 76px; display: grid; gap: 18px; align-content: start; overflow-y: auto; max-height: calc(100vh - 48px); }
+  .dlg-top { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; font-size: 15px; }
+  .dlg-lbl { font-family: var(--f-display); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: 8px; }
+  .dlg-list { display: grid; }
+  .dlg-list :global(li) { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--ink); font-size: 15.5px; }
+  .dlg-list :global(li::before) { content: ""; flex: none; width: 8px; height: 8px; margin-top: 8px; background: var(--teal); transform: rotate(45deg); border-radius: 1px; }
+  .dlg-nav { display: flex; align-items: center; gap: 16px; margin-top: 12px; }
+  .car-btn { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line-strong); display: grid; place-items: center; color: var(--ink); transition: background .35s var(--ease), color .35s, border-color .35s; }
+  .car-btn:hover { background: var(--teal-ink); color: #fff; border-color: var(--teal-ink); }
+  .car-btn :global(.flip) { transform: rotate(180deg); }
+
+  @media (max-width: 1020px) {
+    .rh-grid { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: 1fr 1fr; }
+    .dlg-inner { grid-template-columns: 1fr; }
+    .dlg { overflow-y: auto; }
+    .dlg-body { max-height: none; padding-top: 28px; }
+  }
+  @media (max-width: 640px) {
+    .grid { grid-template-columns: 1fr; }
+    .card-wrap.wide { grid-column: auto; }
+    .wide .card-img { aspect-ratio: 4 / 3; }
+    .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .flt { flex: none; }
+    .card-more { opacity: 1; transform: none; }
+  }
+</style>
+
+<script>
+  type Ref = { slug: string; title: string; place: string; category: string; image: string; gallery?: string[]; alt: string; intro: string; delivered: string[]; credit?: string };
+  const refs: Ref[] = (window as any).__REFS;
+
+  // ---- Filters with sliding indicator
+  const bar = document.querySelector<HTMLElement>(".filters")!;
+  const ind = document.querySelector<HTMLElement>("[data-flt-ind]")!;
+  const btns = [...bar.querySelectorAll<HTMLButtonElement>(".flt")];
+  const cards = [...document.querySelectorAll<HTMLElement>(".card-wrap")];
+  const place = (b: HTMLElement) => {
+    ind.style.setProperty("--x", `${b.offsetLeft}px`);
+    ind.style.setProperty("--y", `${b.offsetTop - 14}px`);
+    ind.style.width = `${b.offsetWidth}px`;
+  };
+  const apply = (cat: string) => {
+    btns.forEach((b) => { const on = b.dataset.filter === cat; b.classList.toggle("is-active", on); b.setAttribute("aria-pressed", String(on)); if (on) place(b); });
+    cards.forEach((c) => {
+      const show = cat === "all" || c.dataset.cat === cat;
+      c.classList.toggle("is-hidden", !show);
+      c.classList.remove("is-entering");
+      if (show) { void c.offsetWidth; c.classList.add("is-entering"); c.querySelector(".card")?.classList.add("is-in"); }
+    });
+  };
+  btns.forEach((b) => b.addEventListener("click", () => apply(b.dataset.filter!)));
+  bar.addEventListener("scroll", () => place(btns.find((b) => b.classList.contains("is-active"))!));
+  addEventListener("resize", () => place(btns.find((b) => b.classList.contains("is-active"))!));
+  requestAnimationFrame(() => place(btns[0]));
+
+  // ---- Dialog
+  const dlg = document.querySelector<HTMLDialogElement>("[data-dialog]")!;
+  const $ = (s: string) => dlg.querySelector<HTMLElement>(s)!;
+  const img = $("[data-d-img]") as HTMLImageElement;
+  let idx = 0;
+  const visible = () => refs.filter((r) => !document.getElementById(r.slug)?.classList.contains("is-hidden"));
+  const setImg = (src: string, alt: string) => { img.style.opacity = "0"; const n = new Image(); n.onload = () => { img.src = src; img.alt = alt; img.style.opacity = "1"; }; n.src = src; };
+  const fill = (r: Ref) => {
+    const list = visible(); idx = list.findIndex((x) => x.slug === r.slug);
+    setImg(r.image, r.alt);
+    $("[data-d-title]").textContent = r.title;
+    $("[data-d-place]").textContent = r.place;
+    $("[data-d-cat]").textContent = r.category;
+    $("[data-d-intro]").textContent = r.intro;
+    $("[data-d-credit]").textContent = r.credit ?? "";
+    $("[data-d-list]").innerHTML = r.delivered.map((d) => `<li>${d}</li>`).join("");
+    $("[data-d-pos]").textContent = `${String(idx + 1).padStart(2, "0")} / ${String(list.length).padStart(2, "0")}`;
+    const all = [r.image, ...(r.gallery ?? [])];
+    const th = $("[data-d-thumbs]");
+    th.innerHTML = all.length > 1 ? all.map((s, k) => `<li><button aria-label="Vis bilde ${k + 1}" aria-current="${k === 0}" data-src="${s}"><img src="${s}" alt=""></button></li>`).join("") : "";
+    th.querySelectorAll<HTMLButtonElement>("button").forEach((b) => b.addEventListener("click", () => {
+      th.querySelectorAll("button").forEach((x) => x.setAttribute("aria-current", "false")); b.setAttribute("aria-current", "true"); setImg(b.dataset.src!, r.alt);
+    }));
+    history.replaceState(null, "", `#${r.slug}`);
+  };
+  const open = (slug: string) => { const r = refs.find((x) => x.slug === slug); if (!r) return; fill(r); if (!dlg.open) dlg.showModal(); };
+  document.querySelectorAll<HTMLElement>("[data-open]").forEach((c) => c.addEventListener("click", () => open(c.dataset.open!)));
+  const step = (d: number) => { const list = visible(); fill(list[(idx + d + list.length) % list.length]); };
+  $("[data-d-prev]").addEventListener("click", () => step(-1));
+  $("[data-d-next]").addEventListener("click", () => step(1));
+  $("[data-close]").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
+  dlg.addEventListener("close", () => { const s = location.hash.slice(1); history.replaceState(null, "", location.pathname); document.getElementById(s)?.querySelector<HTMLElement>(".card")?.focus({ preventScroll: true }); });
+
+  // Deep link from the landing page: /referanser#slug
+  const h = location.hash.slice(1);
+  if (h && refs.some((r) => r.slug === h)) {
+    setTimeout(() => { document.getElementById(h)?.scrollIntoView({ block: "center" }); open(h); }, 350);
+  }
+</script>
